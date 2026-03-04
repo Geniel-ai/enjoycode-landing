@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"/>
+<title>ENjOYCODE — 투자를 즐기다</title>
+<script src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+<script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+<script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+html{font-size:16px;}
+body{font-family:'Apple SD Gothic Neo','Malgun Gothic',sans-serif;background:#0D0D1A;color:#fff;overflow-x:hidden;-webkit-tap-highlight-color:transparent;}
+@keyframes ticker{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:0.4}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+@keyframes shimmer{0%{background-position:-200% center}100%{background-position:200% center}}
+button{transition:transform 0.15s,opacity 0.15s;cursor:pointer;-webkit-tap-highlight-color:transparent;}
+button:active{transform:scale(0.96);}
+::-webkit-scrollbar{width:4px;}
+::-webkit-scrollbar-track{background:#0D0D1A;}
+::-webkit-scrollbar-thumb{background:rgba(255,210,0,0.3);border-radius:2px;}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script type="text/babel">
+const B={yellow:"#FFD200",yellowDark:"#E5A800",yellowLight:"#FFF3CC",silver:"#8B8F96",text:"#2D2D2D",up:"#F04452",down:"#1B64DA",profit:"#059669",bg:"#F7F8FA",dark:"#0D0D1A",dark2:"#13132A",dark3:"#1A1A3E"};
+const keywords=[{word:"Enjoy",ko:"즐기다",color:B.yellow,desc:"투자가 즐거운 경험이 되다",icon:"✦"},{word:"Enlightenment",ko:"깨달음",color:"#a78bfa",desc:"데이터로 얻는 통찰과 인사이트",icon:"◈"},{word:"Energy",ko:"에너지",color:"#34d399",desc:"시장을 움직이는 살아있는 힘",icon:"⚡"},{word:"Entropic",ko:"혼돈 속 질서",color:"#f97316",desc:"불확실성 속 나만의 전략",icon:"◎"},{word:"Elite",ko:"나만의 기준",color:"#60a5fa",desc:"자신만의 투자 철학을 가진 사람",icon:"◆"}];
+const features=[{icon:"📊",title:"포트폴리오",desc:"보유 종목과 손익을 한눈에",tag:"Enjoy",color:B.yellow},{icon:"🕯️",title:"캔들차트",desc:"MA·RSI·MACD 실시간 분석",tag:"Enlightenment",color:"#a78bfa"},{icon:"⚡",title:"실시간 시세",desc:"에너지 넘치는 시장 데이터",tag:"Energy",color:"#34d399"},{icon:"💬",title:"커뮤니티",desc:"투자자들과 인사이트 공유",tag:"Enjoy",color:B.yellow},{icon:"📝",title:"투자 메모",desc:"전략·회고·분석 체계적 기록",tag:"Elite",color:"#60a5fa"},{icon:"🔔",title:"스마트 알림",desc:"목표가·뉴스 알림 자동화",tag:"Energy",color:"#34d399"}];
+const candleData=[{o:55,h:72,l:50,c:68},{o:68,h:75,l:62,c:64},{o:64,h:70,l:58,c:70},{o:70,h:82,l:68,c:78},{o:78,h:86,l:74,c:80},{o:80,h:84,l:70,c:88},{o:88,h:95,l:84,c:92},{o:92,h:98,l:88,c:90},{o:90,h:94,l:82,c:86},{o:86,h:92,l:80,c:95}];
+
+function Logo(){
+  return React.createElement('div',{style:{width:34,height:34,borderRadius:9,overflow:'hidden',flexShrink:0,background:'#fff',display:'flex',alignItems:'center',justifyContent:'center'}},
+    React.createElement('svg',{width:28,height:28,viewBox:'0 0 100 100'},
+      React.createElement('circle',{cx:20,cy:28,r:9,fill:'#FFD200'}),
+      React.createElement('rect',{x:32,y:19,width:36,height:18,rx:9,fill:'#FFD200'}),
+      React.createElement('circle',{cx:80,cy:28,r:9,fill:'#FFD200'}),
+      React.createElement('text',{x:50,y:74,textAnchor:'middle',fontSize:26,fontWeight:800,fontFamily:"'Georgia',cursive",fill:'#666666',letterSpacing:'-0.5'},'Enjoy')
+    )
+  );
+}
+
+function MiniCandleMobile(){
+  const max=100,min=45,range=max-min,W=280,H=90;
+  const barW=16,gap=(W-barW)/(candleData.length-1);
+  const toY=v=>((max-v)/range)*H;
+  const maPoints=candleData.map((c,i)=>(i*gap+barW/2)+','+toY((c.o+c.c)/2)).join(' ');
+  return React.createElement('svg',{width:'100%',height:90,viewBox:'0 0 '+W+' '+H,preserveAspectRatio:'none'},
+    candleData.map((c,i)=>{
+      const x=i*gap,up=c.c>=c.o,by=toY(Math.max(c.o,c.c)),bh=Math.max(2,Math.abs(toY(c.o)-toY(c.c)));
+      return React.createElement('g',{key:i},
+        React.createElement('line',{x1:x+barW/2,y1:toY(c.h),x2:x+barW/2,y2:toY(c.l),stroke:up?B.up:B.down,strokeWidth:1.5}),
+        React.createElement('rect',{x,y:by,width:barW,height:bh,fill:up?B.up:B.down,rx:2,opacity:0.9})
+      );
+    }),
+    React.createElement('polyline',{points:maPoints,fill:'none',stroke:B.yellow,strokeWidth:2.5,strokeLinecap:'round',strokeLinejoin:'round'})
+  );
+}
+
+function useCountUp(target,duration=1800,trigger=false){
+  const [val,setVal]=React.useState(0);
+  React.useEffect(()=>{
+    if(!trigger)return;
+    let raf,t0;
+    const run=ts=>{if(!t0)t0=ts;const p=Math.min((ts-t0)/duration,1);setVal(Math.floor(p*target));if(p<1)raf=requestAnimationFrame(run);};
+    raf=requestAnimationFrame(run);
+    return()=>cancelAnimationFrame(raf);
+  },[target,duration,trigger]);
+  return val;
+}
+
+function useInView(ref){
+  const [inView,setInView]=React.useState(false);
+  React.useEffect(()=>{
+    const obs=new IntersectionObserver(([e])=>{if(e.isIntersecting)setInView(true);},{threshold:0.15});
+    if(ref.current)obs.observe(ref.current);
+    return()=>obs.disconnect();
+  },[]);
+  return inView;
+}
+
+function TickerTape(){
+  const items=[{t:"삼성전자",v:"+3.24%",up:true},{t:"NAVER",v:"+5.11%",up:true},{t:"카카오",v:"-1.82%",up:false},{t:"SK하이닉스",v:"+2.67%",up:true},{t:"현대차",v:"-0.44%",up:false},{t:"LG에너지솔루션",v:"+1.93%",up:true},{t:"KOSPI",v:"2,758.82",up:true},{t:"KOSDAQ",v:"841.23",up:false}];
+  const doubled=[...items,...items];
+  return React.createElement('div',{style:{background:'rgba(255,210,0,0.08)',borderTop:'1px solid rgba(255,210,0,0.15)',borderBottom:'1px solid rgba(255,210,0,0.15)',padding:'7px 0',overflow:'hidden'}},
+    React.createElement('div',{style:{display:'flex',gap:32,animation:'ticker 18s linear infinite',width:'max-content'}},
+      doubled.map((s,i)=>React.createElement('div',{key:i,style:{display:'flex',alignItems:'center',gap:6,whiteSpace:'nowrap'}},
+        React.createElement('span',{style:{fontSize:11,color:'rgba(255,255,255,0.5)',fontWeight:600}},s.t),
+        React.createElement('span',{style:{fontSize:11,color:s.up?B.up:B.down,fontWeight:700}},s.v)
+      ))
+    )
+  );
+}
+
+// 앱 다운로드 버튼 컴포넌트
+function AppStoreBadge({type}){
+  const isApple = type==='apple';
+  return React.createElement('div',{style:{display:'flex',alignItems:'center',gap:10,background:'rgba(255,255,255,0.08)',border:'1px solid rgba(255,255,255,0.12)',borderRadius:12,padding:'10px 18px',cursor:'pointer',flex:1,justifyContent:'center'}},
+    React.createElement('span',{style:{fontSize:20}}),
+    React.createElement('div',null,
+      React.createElement('div',{style:{fontSize:9,color:'rgba(255,255,255,0.5)',letterSpacing:0.5}}),
+      React.createElement('div',{style:{fontSize:13,fontWeight:700,color:'#fff'}},isApple?'App Store':'Google Play')
+    )
+  );
+}
+
+function App(){
+  const [activeKw,setActiveKw]=React.useState(0);
+  const [menuOpen,setMenuOpen]=React.useState(false);
+  const [navScrolled,setNavScrolled]=React.useState(false);
+  const [visible,setVisible]=React.useState(false);
+  const statsRef=React.useRef(null);
+  const statsInView=useInView(statsRef);
+  const users=useCountUp(12400,2000,statsInView);
+  const trades=useCountUp(380000,2000,statsInView);
+  const sat=useCountUp(98,1500,statsInView);
+
+  React.useEffect(()=>{setTimeout(()=>setVisible(true),100);},[]);
+  React.useEffect(()=>{const t=setInterval(()=>setActiveKw(k=>(k+1)%keywords.length),2800);return()=>clearInterval(t);},[]);
+  React.useEffect(()=>{const fn=()=>setNavScrolled(window.scrollY>40);window.addEventListener('scroll',fn);return()=>window.removeEventListener('scroll',fn);},[]);
+
+  const kw=keywords[activeKw];
+
+  return React.createElement('div',{style:{fontFamily:"'Apple SD Gothic Neo','Malgun Gothic',sans-serif",color:'#fff',background:B.dark,overflowX:'hidden',maxWidth:480,margin:'0 auto',position:'relative'}},
+
+    /* NAV */
+    React.createElement('nav',{style:{position:'fixed',top:0,left:'50%',transform:'translateX(-50%)',width:'100%',maxWidth:480,zIndex:200,padding:'0 20px',height:56,display:'flex',alignItems:'center',justifyContent:'space-between',background:navScrolled?'rgba(13,13,26,0.92)':'transparent',backdropFilter:navScrolled?'blur(20px)':'none',borderBottom:navScrolled?'1px solid rgba(255,255,255,0.06)':'none',transition:'all 0.3s'}},
+      React.createElement('div',{style:{display:'flex',alignItems:'center',gap:8}},
+        React.createElement(Logo),
+        React.createElement('span',{style:{fontSize:15,fontWeight:900,letterSpacing:-0.5}},'EN',React.createElement('span',{style:{color:B.yellow}},'j'),'OYCODE')
+      ),
+      React.createElement('div',{style:{display:'flex',alignItems:'center',gap:8}},
+        React.createElement('button',{style:{background:B.yellow,border:'none',borderRadius:9,padding:'8px 16px',fontSize:12,fontWeight:800,color:B.dark}},'무료 시작'),
+        React.createElement('button',{onClick:()=>setMenuOpen(!menuOpen),style:{background:'transparent',border:'none',padding:4,display:'flex',flexDirection:'column',gap:4,cursor:'pointer'}},
+          [0,1,2].map(i=>React.createElement('div',{key:i,style:{width:20,height:2,background:menuOpen?'transparent':'rgba(255,255,255,0.7)',borderRadius:1,transition:'all 0.3s',transform:menuOpen&&i===0?'rotate(45deg) translate(4px,4px)':menuOpen&&i===2?'rotate(-45deg) translate(4px,-4px)':'none'}}))
+        )
+      )
+    ),
+
+    /* 햄버거 메뉴 */
+    menuOpen && React.createElement('div',{style:{position:'fixed',top:56,left:'50%',transform:'translateX(-50%)',width:'100%',maxWidth:480,zIndex:199,background:'rgba(13,13,26,0.97)',backdropFilter:'blur(20px)',borderBottom:'1px solid rgba(255,255,255,0.08)',padding:'16px 20px 24px'}},
+      ['기능','투자철학','로드맵','커뮤니티'].map(m=>React.createElement('div',{key:m,onClick:()=>setMenuOpen(false),style:{padding:'14px 0',borderBottom:'1px solid rgba(255,255,255,0.06)',fontSize:16,color:'rgba(255,255,255,0.7)',cursor:'pointer'}},m))
+    ),
+
+    /* HERO */
+    React.createElement('section',{style:{minHeight:'100vh',position:'relative',overflow:'hidden',display:'flex',flexDirection:'column',justifyContent:'flex-end',background:'radial-gradient(ellipse at 50% 30%, #1a1a4e 0%, #0D0D1A 65%)'}},
+      /* 배경 글로우 */
+      React.createElement('div',{style:{position:'absolute',top:'10%',left:'50%',transform:'translateX(-50%)',width:280,height:280,borderRadius:'50%',background:'radial-gradient(circle, '+kw.color+'18 0%, transparent 70%)',transition:'background 1s',pointerEvents:'none'}}),
+
+      React.createElement('div',{style:{padding:'80px 24px 0',flex:1,display:'flex',flexDirection:'column',justifyContent:'center',opacity:visible?1:0,transform:visible?'translateY(0)':'translateY(30px)',transition:'all 0.8s ease'}},
+        /* 키워드 뱃지 */
+        React.createElement('div',{style:{display:'inline-flex',alignItems:'center',gap:6,background:'rgba(255,255,255,0.06)',border:'1px solid '+kw.color+'44',borderRadius:30,padding:'5px 14px',marginBottom:24,alignSelf:'flex-start'}},
+          React.createElement('span',{style:{color:kw.color,fontSize:13}},kw.icon),
+          React.createElement('span',{style:{fontSize:11,color:kw.color,fontWeight:700,letterSpacing:0.8}},kw.word.toUpperCase()),
+          React.createElement('span',{style:{fontSize:10,color:'rgba(255,255,255,0.4)'}},'— '+kw.ko)
+        ),
+
+        /* 헤드라인 */
+        React.createElement('h1',{style:{fontSize:40,fontWeight:900,lineHeight:1.15,letterSpacing:-1.5,marginBottom:16}},
+          '혼돈 속에서,',React.createElement('br'),
+          React.createElement('span',{style:{color:B.yellow}},'나만의 투자'),'를',React.createElement('br'),'즐기다.'
+        ),
+        React.createElement('p',{style:{fontSize:14,color:'rgba(255,255,255,0.45)',lineHeight:1.75,marginBottom:32,maxWidth:320}},'포트폴리오 관리부터 캔들차트 분석, 투자 메모, 커뮤니티까지 모든 투자 경험을 하나의 앱에서.'),
+
+        /* CTA 버튼 */
+        React.createElement('div',{style:{display:'flex',flexDirection:'column',gap:10,marginBottom:32}},
+          React.createElement('button',{style:{background:B.yellow,border:'none',borderRadius:14,padding:'16px 24px',fontSize:15,fontWeight:900,color:B.dark,width:'100%'}},'🚀 무료로 시작하기 →'),
+          React.createElement('button',{style:{background:'rgba(255,255,255,0.07)',border:'1px solid rgba(255,255,255,0.12)',borderRadius:14,padding:'14px 24px',fontSize:14,color:'rgba(255,255,255,0.7)',width:'100%'}},'▶ 데모 보기')
+        ),
+
+        /* 페이지네이션 도트 */
+        React.createElement('div',{style:{display:'flex',gap:8,alignItems:'center',marginBottom:32}},
+          keywords.map((k,i)=>React.createElement('div',{key:i,onClick:()=>setActiveKw(i),style:{width:i===activeKw?24:7,height:7,borderRadius:4,background:i===activeKw?k.color:'rgba(255,255,255,0.15)',transition:'all 0.4s',cursor:'pointer'}})),
+          React.createElement('span',{style:{fontSize:10,color:'rgba(255,255,255,0.3)',marginLeft:4}},kw.word)
+        )
+      ),
+
+      /* 포트폴리오 카드 */
+      React.createElement('div',{style:{margin:'0 24px 24px',background:'rgba(255,255,255,0.04)',backdropFilter:'blur(20px)',border:'1px solid rgba(255,255,255,0.08)',borderRadius:20,padding:20,opacity:visible?1:0,transition:'opacity 0.8s 0.3s'}},
+        React.createElement('div',{style:{display:'flex',justifyContent:'space-between',alignItems:'center',marginBottom:14}},
+          React.createElement('div',null,
+            React.createElement('div',{style:{fontSize:11,color:'rgba(255,255,255,0.4)',marginBottom:3}},'총 평가 자산'),
+            React.createElement('div',{style:{fontSize:24,fontWeight:900}},'₩24,830,000')
+          ),
+          React.createElement('div',{style:{textAlign:'right'}},
+            React.createElement('div',{style:{fontSize:12,color:B.profit,fontWeight:700}},'+₩2,184,000'),
+            React.createElement('div',{style:{fontSize:11,color:B.profit}},'+9.64% 수익 중')
+          )
+        ),
+        React.createElement(MiniCandleMobile),
+        React.createElement('div',{style:{display:'flex',gap:6,marginTop:12}},
+          ['1일','1주','1달','3달','1년'].map((t,i)=>React.createElement('span',{key:i,style:{fontSize:10,padding:'4px 9px',borderRadius:7,background:i===1?'rgba(255,210,0,0.2)':'rgba(255,255,255,0.05)',color:i===1?B.yellow:'rgba(255,255,255,0.4)',cursor:'pointer',fontWeight:i===1?700:400}},t))
+        )
+      ),
+
+      /* 실시간 시세 알림 카드 */
+      React.createElement('div',{style:{margin:'0 24px 32px',display:'flex',gap:10}},
+        React.createElement('div',{style:{flex:1,background:'rgba(255,255,255,0.04)',border:'1px solid rgba(255,255,255,0.08)',borderRadius:14,padding:14,animation:'float 4s ease-in-out infinite'}},
+          React.createElement('div',{style:{fontSize:10,color:'rgba(255,255,255,0.4)',marginBottom:6}},'실시간 시세'),
+          [{n:'삼성전자',v:'+3.2%',c:B.up},{n:'NAVER',v:'+5.1%',c:B.up},{n:'카카오',v:'-1.8%',c:B.down}].map((s,i)=>
+            React.createElement('div',{key:i,style:{display:'flex',justifyContent:'space-between',padding:'3px 0',borderBottom:i<2?'1px solid rgba(255,255,255,0.05)':'none'}},
+              React.createElement('span',{style:{fontSize:10,color:'rgba(255,255,255,0.6)'}},s.n),
+              React.createElement('span',{style:{fontSize:10,color:s.c,fontWeight:700}},s.v)
+            )
+          )
+        ),
+        React.createElement('div',{style:{flex:1,background:'rgba(255,255,255,0.04)',border:'1px solid rgba(255,255,255,0.08)',borderRadius:14,padding:14,animation:'float 4s ease-in-out 1s infinite'}},
+          React.createElement('div',{style:{display:'flex',alignItems:'center',gap:8,marginBottom:6}},
+            React.createElement('div',{style:{width:28,height:28,borderRadius:8,background:'rgba(255,210,0,0.15)',display:'flex',alignItems:'center',justifyContent:'center',fontSize:14}},'🎯'),
+            React.createElement('div',{style:{fontSize:10,color:'rgba(255,255,255,0.4)'}},'목표가 도달')
+          ),
+          React.createElement('div',{style:{fontSize:12,fontWeight:700,color:B.yellow}},'SK하이닉스'),
+          React.createElement('div',{style:{fontSize:11,color:B.profit,fontWeight:600}},'+15% 달성!')
+        )
+      ),
+
+      React.createElement('div',{style:{position:'absolute',bottom:0,left:0,right:0}},React.createElement(TickerTape))
+    ),
+
+    /* STATS */
+    React.createElement('section',{ref:statsRef,style:{background:B.dark2,padding:'40px 24px',borderTop:'1px solid rgba(255,255,255,0.05)'}},
+      React.createElement('div',{style:{display:'grid',gridTemplateColumns:'repeat(3,1fr)',gap:1}},
+        [{val:users.toLocaleString(),unit:'명+',label:'누적 투자자'},{val:trades.toLocaleString(),unit:'건+',label:'기록된 거래'},{val:sat,unit:'%',label:'만족도'}].map((s,i)=>
+          React.createElement('div',{key:i,style:{textAlign:'center',padding:'20px 8px',borderRight:i<2?'1px solid rgba(255,255,255,0.06)':'none'}},
+            React.createElement('div',{style:{fontSize:26,fontWeight:900,color:'#fff',lineHeight:1}},s.val,React.createElement('span',{style:{fontSize:14,color:B.yellow}},s.unit)),
+            React.createElement('div',{style:{fontSize:11,fontWeight:600,color:'rgba(255,255,255,0.5)',marginTop:4}},s.label)
+          )
+        )
+      )
+    ),
+
+    /* FEATURES */
+    React.createElement('section',{style:{padding:'60px 24px',background:B.dark}},
+      React.createElement('div',{style:{textAlign:'center',marginBottom:40}},
+        React.createElement('div',{style:{fontSize:10,color:B.yellow,fontWeight:700,letterSpacing:3,marginBottom:10}},'ALL-IN-ONE PLATFORM'),
+        React.createElement('h2',{style:{fontSize:28,fontWeight:900,letterSpacing:-1,marginBottom:12}},'모든 투자 경험을 하나로'),
+        React.createElement('p',{style:{fontSize:13,color:'rgba(255,255,255,0.4)',lineHeight:1.7}},'투자 기록부터 분석, 소통까지')
+      ),
+      React.createElement('div',{style:{display:'grid',gridTemplateColumns:'1fr 1fr',gap:12}},
+        features.map((f,i)=>React.createElement('div',{key:i,style:{background:'rgba(255,255,255,0.03)',border:'1px solid rgba(255,255,255,0.06)',borderRadius:16,padding:20,cursor:'pointer'}},
+          React.createElement('div',{style:{fontSize:28,marginBottom:10}},f.icon),
+          React.createElement('div',{style:{fontSize:14,fontWeight:800,marginBottom:6}},f.title),
+          React.createElement('div',{style:{fontSize:11,color:'rgba(255,255,255,0.45)',lineHeight:1.6,marginBottom:12}},f.desc),
+          React.createElement('div',{style:{display:'inline-block',fontSize:9,fontWeight:700,color:f.color,background:f.color+'18',padding:'3px 8px',borderRadius:6,letterSpacing:0.5}},f.tag.toUpperCase())
+        ))
+      )
+    ),
+
+    /* KEYWORDS */
+    React.createElement('section',{style:{padding:'60px 24px',background:'linear-gradient(180deg, #0D0D1A 0%, #13132A 100%)'}},
+      React.createElement('div',{style:{marginBottom:32}},
+        React.createElement('div',{style:{fontSize:10,color:B.yellow,fontWeight:700,letterSpacing:3,marginBottom:12}},'BRAND PHILOSOPHY'),
+        React.createElement('h2',{style:{fontSize:28,fontWeight:900,letterSpacing:-1,marginBottom:12}},'ENjOYCODE의',React.createElement('br'),'5가지 약속'),
+        React.createElement('p',{style:{fontSize:13,color:'rgba(255,255,255,0.4)',lineHeight:1.7,marginBottom:28}},'우리가 지향하는 투자 철학을 담은 다섯 가지 키워드.')
+      ),
+      React.createElement('div',{style:{display:'flex',flexDirection:'column',gap:10}},
+        keywords.map((k,i)=>React.createElement('div',{key:i,onClick:()=>setActiveKw(i),style:{display:'flex',alignItems:'center',gap:14,background:activeKw===i?k.color+'12':'rgba(255,255,255,0.03)',border:'1px solid '+(activeKw===i?k.color+'44':'rgba(255,255,255,0.06)'),borderRadius:14,padding:'14px 18px',cursor:'pointer',transform:activeKw===i?'translateX(4px)':'translateX(0)',transition:'all 0.3s'}},
+          React.createElement('div',{style:{width:38,height:38,borderRadius:10,background:k.color+'18',display:'flex',alignItems:'center',justifyContent:'center',fontSize:16,flexShrink:0}},k.icon),
+          React.createElement('div',{style:{flex:1}},
+            React.createElement('div',{style:{fontSize:13,fontWeight:800,marginBottom:2}},React.createElement('span',{style:{color:k.color}},k.word),React.createElement('span',{style:{color:'rgba(255,255,255,0.4)',fontSize:11,marginLeft:6}},'— '+k.ko)),
+            React.createElement('div',{style:{fontSize:11,color:'rgba(255,255,255,0.4)'}},k.desc)
+          ),
+          React.createElement('div',{style:{fontSize:14,color:activeKw===i?k.color:'rgba(255,255,255,0.2)',transition:'color 0.3s'}},'→')
+        ))
+      ),
+      React.createElement('button',{style:{background:B.yellow,border:'none',borderRadius:12,padding:'14px 24px',fontSize:14,fontWeight:800,color:B.dark,width:'100%',marginTop:28}},'투자 시작하기 →')
+    ),
+
+    /* APP DOWNLOAD */
+    React.createElement('section',{style:{padding:'60px 24px',background:B.dark2}},
+      React.createElement('div',{style:{textAlign:'center',marginBottom:28}},
+        React.createElement('div',{style:{fontSize:10,color:B.yellow,fontWeight:700,letterSpacing:3,marginBottom:10}},'MOBILE APP'),
+        React.createElement('h2',{style:{fontSize:28,fontWeight:900,letterSpacing:-1,marginBottom:12}},'지금 앱을 다운로드'),
+        React.createElement('p',{style:{fontSize:13,color:'rgba(255,255,255,0.4)',lineHeight:1.7}},'iOS와 Android 모두 지원합니다')
+      ),
+      React.createElement('div',{style:{display:'flex',gap:10,marginBottom:20}},
+        React.createElement('div',{style:{flex:1,display:'flex',alignItems:'center',justifyContent:'center',gap:10,background:'rgba(255,255,255,0.06)',border:'1px solid rgba(255,255,255,0.1)',borderRadius:14,padding:'14px 16px',cursor:'pointer'}},
+          React.createElement('span',{style:{fontSize:22}},'🍎'),
+          React.createElement('div',null,
+            React.createElement('div',{style:{fontSize:9,color:'rgba(255,255,255,0.4)',letterSpacing:0.5,marginBottom:1}},'Download on the'),
+            React.createElement('div',{style:{fontSize:14,fontWeight:700}},'App Store')
+          )
+        ),
+        React.createElement('div',{style:{flex:1,display:'flex',alignItems:'center',justifyContent:'center',gap:10,background:'rgba(255,255,255,0.06)',border:'1px solid rgba(255,255,255,0.1)',borderRadius:14,padding:'14px 16px',cursor:'pointer'}},
+          React.createElement('span',{style:{fontSize:22}},'▶'),
+          React.createElement('div',null,
+            React.createElement('div',{style:{fontSize:9,color:'rgba(255,255,255,0.4)',letterSpacing:0.5,marginBottom:1}},'GET IT ON'),
+            React.createElement('div',{style:{fontSize:14,fontWeight:700}},'Google Play')
+          )
+        )
+      ),
+      React.createElement('div',{style:{textAlign:'center',fontSize:11,color:'rgba(255,255,255,0.25)'}},'가입 무료 · 언제든 탈퇴 가능')
+    ),
+
+    /* CTA */
+    React.createElement('section',{style:{padding:'60px 24px',background:B.dark,position:'relative',overflow:'hidden'}},
+      React.createElement('div',{style:{position:'absolute',top:'50%',left:'50%',transform:'translate(-50%,-50%)',width:300,height:300,borderRadius:'50%',background:'radial-gradient(circle, rgba(255,210,0,0.08) 0%, transparent 70%)',pointerEvents:'none'}}),
+      React.createElement('div',{style:{textAlign:'center',position:'relative',zIndex:1}},
+        React.createElement('div',{style:{fontSize:9,color:B.yellow,fontWeight:700,letterSpacing:2,marginBottom:14}},'ENJOY · ENLIGHTENMENT · ENERGY'),
+        React.createElement('h2',{style:{fontSize:36,fontWeight:900,letterSpacing:-1.5,lineHeight:1.15,marginBottom:16}},'지금, 투자',React.createElement('br'),React.createElement('span',{style:{color:B.yellow}},'즐기러'),' 가기'),
+        React.createElement('p',{style:{fontSize:13,color:'rgba(255,255,255,0.4)',lineHeight:1.8,marginBottom:32}},'모든 투자자의 이야기가 엘리트가 되는 곳.'),
+        React.createElement('div',{style:{display:'flex',flexDirection:'column',gap:10}},
+          React.createElement('button',{style:{background:B.yellow,border:'none',borderRadius:14,padding:'17px 24px',fontSize:15,fontWeight:900,color:B.dark,width:'100%'}},'🚀 무료로 시작하기'),
+          React.createElement('button',{style:{background:'transparent',border:'1px solid rgba(255,255,255,0.15)',borderRadius:14,padding:'15px 24px',fontSize:14,color:'rgba(255,255,255,0.6)',width:'100%'}},'앱 미리보기')
+        )
+      )
+    ),
+
+    /* FOOTER */
+    React.createElement('footer',{style:{background:B.dark,borderTop:'1px solid rgba(255,255,255,0.05)',padding:'28px 24px'}},
+      React.createElement('div',{style:{display:'flex',flexDirection:'column',alignItems:'center',gap:10}},
+        React.createElement('div',{style:{display:'flex',alignItems:'center',gap:8}},
+          React.createElement(Logo),
+          React.createElement('span',{style:{fontSize:14,fontWeight:900}},'EN',React.createElement('span',{style:{color:B.yellow}},'j'),'OYCODE')
+        ),
+        React.createElement('span',{style:{fontSize:11,color:'rgba(255,255,255,0.25)'}},'투자를 즐기다.'),
+        React.createElement('div',{style:{fontSize:10,color:'rgba(255,255,255,0.2)',marginTop:4}},'© 2026 ENjOYCODE. All rights reserved.')
+      )
+    )
+  );
+}
+ReactDOM.createRoot(document.getElementById('root')).render(React.createElement(App));
+</script>
+</body>
+</html>

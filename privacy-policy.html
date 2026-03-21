@@ -1,0 +1,830 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>개인정보처리방침 — ENjOYCODE</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg:        #0D0D1A;
+      --bg2:       #13131F;
+      --bg3:       #1A1A2E;
+      --yellow:    #FFD200;
+      --yellow-dk: #E5A800;
+      --yellow-lt: rgba(255,210,0,0.08);
+      --up:        #F04452;
+      --down:      #1B64DA;
+      --text:      #E8E9EF;
+      --sub:       #8B8F96;
+      --border:    rgba(255,255,255,0.07);
+      --radius:    12px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Noto Sans KR', sans-serif;
+      font-size: 15px;
+      line-height: 1.85;
+      min-height: 100vh;
+    }
+
+    /* ── 배경 그리드 패턴 ── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255,210,0,0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,210,0,0.03) 1px, transparent 1px);
+      background-size: 48px 48px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* ── 헤더 ── */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(13,13,26,0.85);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+      padding: 0 24px;
+    }
+
+    .header-inner {
+      max-width: 780px;
+      margin: 0 auto;
+      height: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+    }
+
+    .logo-mark {
+      width: 32px;
+      height: 32px;
+      background: var(--yellow);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Space Mono', monospace;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--bg);
+      letter-spacing: -1px;
+    }
+
+    .logo-text {
+      font-family: 'Space Mono', monospace;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--yellow);
+      letter-spacing: 1px;
+    }
+
+    .header-badge {
+      font-size: 11px;
+      color: var(--sub);
+      background: rgba(255,255,255,0.05);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 4px 12px;
+      font-family: 'Space Mono', monospace;
+    }
+
+    /* ── 메인 컨테이너 ── */
+    main {
+      position: relative;
+      z-index: 1;
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 60px 24px 100px;
+    }
+
+    /* ── 페이지 타이틀 ── */
+    .page-title {
+      margin-bottom: 56px;
+    }
+
+    .page-title .tag {
+      display: inline-block;
+      font-family: 'Space Mono', monospace;
+      font-size: 11px;
+      color: var(--yellow);
+      background: var(--yellow-lt);
+      border: 1px solid rgba(255,210,0,0.2);
+      border-radius: 4px;
+      padding: 4px 10px;
+      margin-bottom: 20px;
+      letter-spacing: 1px;
+    }
+
+    .page-title h1 {
+      font-size: clamp(28px, 5vw, 40px);
+      font-weight: 700;
+      line-height: 1.25;
+      color: var(--text);
+      margin-bottom: 16px;
+    }
+
+    .page-title h1 span {
+      color: var(--yellow);
+    }
+
+    .page-title .meta {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .page-title .meta-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      color: var(--sub);
+    }
+
+    .meta-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--yellow);
+      flex-shrink: 0;
+    }
+
+    /* ── 목차 ── */
+    .toc {
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--yellow);
+      border-radius: var(--radius);
+      padding: 24px 28px;
+      margin-bottom: 52px;
+    }
+
+    .toc-title {
+      font-size: 12px;
+      font-family: 'Space Mono', monospace;
+      color: var(--yellow);
+      letter-spacing: 1.5px;
+      margin-bottom: 16px;
+    }
+
+    .toc ol {
+      list-style: none;
+      counter-reset: toc;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px 24px;
+    }
+
+    @media (max-width: 540px) {
+      .toc ol { grid-template-columns: 1fr; }
+    }
+
+    .toc li {
+      counter-increment: toc;
+    }
+
+    .toc a {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--sub);
+      text-decoration: none;
+      font-size: 13px;
+      transition: color 0.2s;
+    }
+
+    .toc a::before {
+      content: counter(toc, decimal-leading-zero);
+      font-family: 'Space Mono', monospace;
+      font-size: 10px;
+      color: var(--yellow-dk);
+      flex-shrink: 0;
+    }
+
+    .toc a:hover { color: var(--yellow); }
+
+    /* ── 섹션 ── */
+    .section {
+      margin-bottom: 52px;
+      scroll-margin-top: 80px;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 24px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-num {
+      font-family: 'Space Mono', monospace;
+      font-size: 11px;
+      color: var(--yellow);
+      background: var(--yellow-lt);
+      border: 1px solid rgba(255,210,0,0.2);
+      border-radius: 4px;
+      padding: 3px 8px;
+      flex-shrink: 0;
+    }
+
+    .section h2 {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .section p {
+      color: rgba(232,233,239,0.8);
+      margin-bottom: 14px;
+    }
+
+    .section p:last-child { margin-bottom: 0; }
+
+    /* ── 카드 ── */
+    .card {
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 24px;
+      margin-bottom: 12px;
+    }
+
+    .card-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--yellow);
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .card-title::before {
+      content: '';
+      width: 4px;
+      height: 14px;
+      background: var(--yellow);
+      border-radius: 2px;
+      flex-shrink: 0;
+    }
+
+    .card p {
+      font-size: 14px;
+      color: rgba(232,233,239,0.75);
+      margin: 0;
+    }
+
+    /* ── 테이블 ── */
+    .table-wrap {
+      overflow-x: auto;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      margin-bottom: 16px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+
+    thead tr {
+      background: var(--bg3);
+    }
+
+    thead th {
+      padding: 12px 16px;
+      text-align: left;
+      font-size: 12px;
+      font-family: 'Space Mono', monospace;
+      color: var(--yellow);
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      white-space: nowrap;
+    }
+
+    tbody tr {
+      border-top: 1px solid var(--border);
+      transition: background 0.15s;
+    }
+
+    tbody tr:hover { background: rgba(255,255,255,0.02); }
+
+    tbody td {
+      padding: 12px 16px;
+      color: rgba(232,233,239,0.8);
+      vertical-align: top;
+    }
+
+    tbody td:first-child {
+      color: var(--text);
+      font-weight: 500;
+      white-space: nowrap;
+    }
+
+    /* ── 리스트 ── */
+    .list {
+      list-style: none;
+      padding: 0;
+    }
+
+    .list li {
+      position: relative;
+      padding-left: 20px;
+      color: rgba(232,233,239,0.8);
+      font-size: 14px;
+      margin-bottom: 8px;
+    }
+
+    .list li::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 10px;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--yellow);
+      opacity: 0.6;
+    }
+
+    /* ── 강조 박스 ── */
+    .highlight-box {
+      background: var(--yellow-lt);
+      border: 1px solid rgba(255,210,0,0.15);
+      border-radius: var(--radius);
+      padding: 20px 24px;
+      margin-bottom: 16px;
+    }
+
+    .highlight-box p {
+      font-size: 14px;
+      color: rgba(255,210,0,0.9);
+      margin: 0;
+    }
+
+    /* ── 담당자 정보 ── */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    @media (max-width: 480px) {
+      .contact-grid { grid-template-columns: 1fr; }
+    }
+
+    .contact-item {
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+    }
+
+    .contact-label {
+      font-size: 11px;
+      font-family: 'Space Mono', monospace;
+      color: var(--sub);
+      margin-bottom: 6px;
+      letter-spacing: 0.5px;
+    }
+
+    .contact-value {
+      font-size: 14px;
+      color: var(--text);
+      font-weight: 500;
+    }
+
+    .contact-value a {
+      color: var(--yellow);
+      text-decoration: none;
+    }
+
+    .contact-value a:hover { text-decoration: underline; }
+
+    /* ── 푸터 ── */
+    footer {
+      position: relative;
+      z-index: 1;
+      border-top: 1px solid var(--border);
+      padding: 32px 24px;
+    }
+
+    .footer-inner {
+      max-width: 780px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .footer-copy {
+      font-size: 12px;
+      color: var(--sub);
+      font-family: 'Space Mono', monospace;
+    }
+
+    .footer-copy span { color: var(--yellow); }
+
+    .footer-links {
+      display: flex;
+      gap: 20px;
+    }
+
+    .footer-links a {
+      font-size: 12px;
+      color: var(--sub);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .footer-links a:hover { color: var(--yellow); }
+
+    /* ── 페이드인 ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(16px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .section { animation: fadeUp 0.5s ease both; }
+    .section:nth-child(1)  { animation-delay: 0.05s; }
+    .section:nth-child(2)  { animation-delay: 0.10s; }
+    .section:nth-child(3)  { animation-delay: 0.15s; }
+    .section:nth-child(4)  { animation-delay: 0.20s; }
+    .section:nth-child(5)  { animation-delay: 0.25s; }
+    .section:nth-child(6)  { animation-delay: 0.30s; }
+    .section:nth-child(7)  { animation-delay: 0.35s; }
+    .section:nth-child(8)  { animation-delay: 0.40s; }
+    .section:nth-child(9)  { animation-delay: 0.45s; }
+    .section:nth-child(10) { animation-delay: 0.50s; }
+  </style>
+</head>
+<body>
+
+<!-- ── 헤더 ── -->
+<header>
+  <div class="header-inner">
+    <a href="#" class="logo">
+      <div class="logo-mark">E</div>
+      <span class="logo-text">ENjOYCODE</span>
+    </a>
+    <span class="header-badge">Privacy Policy</span>
+  </div>
+</header>
+
+<!-- ── 메인 ── -->
+<main>
+
+  <!-- 타이틀 -->
+  <div class="page-title">
+    <div class="tag">✦ LEGAL DOCUMENT</div>
+    <h1>개인정보<br /><span>처리방침</span></h1>
+    <div class="meta">
+      <div class="meta-item">
+        <span class="meta-dot"></span>
+        시행일: 2026년 1월 1일
+      </div>
+      <div class="meta-item">
+        <span class="meta-dot"></span>
+        최종 수정: 2026년 3월 21일
+      </div>
+      <div class="meta-item">
+        <span class="meta-dot"></span>
+        버전: v1.0
+      </div>
+    </div>
+  </div>
+
+  <!-- 목차 -->
+  <nav class="toc" aria-label="목차">
+    <div class="toc-title">CONTENTS</div>
+    <ol>
+      <li><a href="#s1">수집하는 개인정보</a></li>
+      <li><a href="#s2">개인정보 수집 방법</a></li>
+      <li><a href="#s3">개인정보 이용 목적</a></li>
+      <li><a href="#s4">개인정보 보유 및 파기</a></li>
+      <li><a href="#s5">제3자 제공 및 위탁</a></li>
+      <li><a href="#s6">이용자의 권리</a></li>
+      <li><a href="#s7">쿠키 및 분석 도구</a></li>
+      <li><a href="#s8">개인정보 보호 조치</a></li>
+      <li><a href="#s9">아동 이용자</a></li>
+      <li><a href="#s10">개인정보 보호책임자</a></li>
+    </ol>
+  </nav>
+
+  <!-- 개요 -->
+  <div class="highlight-box">
+    <p>
+      앤조이코드(ENjOYCODE)는 이용자의 개인정보를 소중히 여깁니다. 본 방침은 앤조이코드 앱 및 관련 서비스 이용 시 수집·이용·보관되는 개인정보에 대해 안내합니다. 본 서비스를 이용함으로써 본 방침에 동의하는 것으로 간주합니다.
+    </p>
+  </div>
+
+  <!-- 1. 수집하는 개인정보 -->
+  <section class="section" id="s1">
+    <div class="section-header">
+      <span class="section-num">01</span>
+      <h2>수집하는 개인정보 항목</h2>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>구분</th>
+            <th>항목</th>
+            <th>필수 여부</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>계정 정보</td>
+            <td>이메일 주소, 비밀번호(암호화), 닉네임</td>
+            <td>필수</td>
+          </tr>
+          <tr>
+            <td>투자 정보</td>
+            <td>보유 종목명, 매수가, 수량, 매매 내역, 투자 메모</td>
+            <td>서비스 이용 시</td>
+          </tr>
+          <tr>
+            <td>서비스 이용 정보</td>
+            <td>앱 접속 로그, 기기 식별자(FCM 토큰), 알림 설정</td>
+            <td>자동 수집</td>
+          </tr>
+          <tr>
+            <td>프로필 정보</td>
+            <td>프로필 사진 (선택)</td>
+            <td>선택</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p>비밀번호 등 민감한 인증 정보는 서버에 평문으로 저장되지 않으며, 국제 표준 암호화 방식으로 처리됩니다.</p>
+  </section>
+
+  <!-- 2. 수집 방법 -->
+  <section class="section" id="s2">
+    <div class="section-header">
+      <span class="section-num">02</span>
+      <h2>개인정보 수집 방법</h2>
+    </div>
+
+    <div class="card">
+      <div class="card-title">직접 입력</div>
+      <p>회원가입, 프로필 편집, 포트폴리오 등록, 메모 작성 등 이용자가 직접 입력하는 정보</p>
+    </div>
+    <div class="card">
+      <div class="card-title">자동 수집</div>
+      <p>앱 실행 시 기기 정보(OS 버전, 앱 버전), 접속 일시, 오류 로그 등이 자동으로 수집됩니다.</p>
+    </div>
+    <div class="card">
+      <div class="card-title">제3자 서비스</div>
+      <p>Supabase(인증·데이터베이스), Firebase(푸시 알림) 등 제3자 서비스를 통해 일부 정보가 처리될 수 있습니다.</p>
+    </div>
+  </section>
+
+  <!-- 3. 이용 목적 -->
+  <section class="section" id="s3">
+    <div class="section-header">
+      <span class="section-num">03</span>
+      <h2>개인정보 이용 목적</h2>
+    </div>
+
+    <ul class="list">
+      <li>회원 가입 및 본인 확인, 서비스 제공</li>
+      <li>포트폴리오, 매매 내역, 투자 메모 등 핵심 기능 제공</li>
+      <li>목표가 도달 알림, 뉴스 알림 등 푸시 알림 발송</li>
+      <li>커뮤니티 기능(게시글, 댓글, 좋아요) 운영</li>
+      <li>서비스 오류 분석 및 품질 개선</li>
+      <li>고객 문의 응대 및 분쟁 처리</li>
+      <li>불법 이용 방지 및 서비스 보안 유지</li>
+    </ul>
+
+    <p style="margin-top:16px;">수집한 개인정보는 명시된 목적 이외의 용도로 사용하지 않으며, 목적이 변경될 경우 사전에 동의를 받습니다.</p>
+  </section>
+
+  <!-- 4. 보유 및 파기 -->
+  <section class="section" id="s4">
+    <div class="section-header">
+      <span class="section-num">04</span>
+      <h2>개인정보 보유 및 파기</h2>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>항목</th>
+            <th>보유 기간</th>
+            <th>근거</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>회원 정보</td>
+            <td>회원 탈퇴 시까지</td>
+            <td>서비스 제공</td>
+          </tr>
+          <tr>
+            <td>투자 내역·메모</td>
+            <td>회원 탈퇴 시까지 (또는 삭제 요청 시)</td>
+            <td>이용자 동의</td>
+          </tr>
+          <tr>
+            <td>접속 로그</td>
+            <td>3개월</td>
+            <td>통신비밀보호법</td>
+          </tr>
+          <tr>
+            <td>소비자 불만·분쟁</td>
+            <td>3년</td>
+            <td>전자상거래법</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>보유 기간 만료 시 해당 정보는 지체 없이 파기됩니다. 전자 파일 형태는 복구 불가능한 방법으로 영구 삭제하며, 출력물은 분쇄 또는 소각합니다.</p>
+  </section>
+
+  <!-- 5. 제3자 제공 및 위탁 -->
+  <section class="section" id="s5">
+    <div class="section-header">
+      <span class="section-num">05</span>
+      <h2>제3자 제공 및 처리 위탁</h2>
+    </div>
+
+    <p>앤조이코드는 원칙적으로 이용자의 개인정보를 외부에 제공하지 않습니다. 다만, 서비스 운영을 위해 아래와 같이 처리를 위탁하고 있습니다.</p>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>수탁업체</th>
+            <th>위탁 업무</th>
+            <th>보유 기간</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Supabase Inc.</td>
+            <td>회원 인증, 데이터 저장·관리</td>
+            <td>위탁 계약 종료 시</td>
+          </tr>
+          <tr>
+            <td>Google Firebase</td>
+            <td>푸시 알림(FCM) 발송</td>
+            <td>위탁 계약 종료 시</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>위탁 업체는 위탁 업무 수행 목적 외 개인정보를 이용하거나 제3자에게 제공하지 않습니다.</p>
+  </section>
+
+  <!-- 6. 이용자 권리 -->
+  <section class="section" id="s6">
+    <div class="section-header">
+      <span class="section-num">06</span>
+      <h2>이용자의 권리 및 행사 방법</h2>
+    </div>
+
+    <p>이용자는 언제든지 아래 권리를 행사할 수 있습니다.</p>
+
+    <div class="card">
+      <div class="card-title">열람 요구권</div>
+      <p>본인의 개인정보 처리 현황을 열람하고 확인할 수 있습니다.</p>
+    </div>
+    <div class="card">
+      <div class="card-title">정정·삭제 요구권</div>
+      <p>잘못된 개인정보의 정정 또는 삭제를 요구할 수 있습니다. 앱 내 설정 → 마이페이지 → 회원 탈퇴를 통해 즉시 처리됩니다.</p>
+    </div>
+    <div class="card">
+      <div class="card-title">처리 정지 요구권</div>
+      <p>개인정보 처리 정지를 요구할 수 있으며, 처리 정지 요구 시 서비스 이용이 제한될 수 있습니다.</p>
+    </div>
+
+    <p style="margin-top:16px;">권리 행사는 개인정보 보호책임자 이메일을 통해 요청하실 수 있으며, 10일 이내 조치 결과를 회신합니다.</p>
+  </section>
+
+  <!-- 7. 쿠키 -->
+  <section class="section" id="s7">
+    <div class="section-header">
+      <span class="section-num">07</span>
+      <h2>쿠키 및 분석 도구</h2>
+    </div>
+
+    <p>앤조이코드 앱은 별도의 쿠키를 사용하지 않습니다. 다만, Supabase 인증 세션 토큰이 기기 로컬 스토리지에 저장되며, 이는 로그인 상태 유지를 위한 필수 정보입니다.</p>
+    <p>앱 오류 및 성능 모니터링을 위해 익명화된 사용 통계가 수집될 수 있으며, 이는 개인을 식별하지 않습니다.</p>
+  </section>
+
+  <!-- 8. 보호 조치 -->
+  <section class="section" id="s8">
+    <div class="section-header">
+      <span class="section-num">08</span>
+      <h2>개인정보 보호를 위한 기술적·관리적 조치</h2>
+    </div>
+
+    <ul class="list">
+      <li>모든 데이터 전송은 HTTPS/TLS 암호화 적용</li>
+      <li>비밀번호는 bcrypt 알고리즘으로 단방향 암호화 저장</li>
+      <li>Supabase Row Level Security(RLS)를 통한 데이터 접근 제어</li>
+      <li>API 키 및 민감 환경변수는 서버 측 환경변수로 관리 (앱 소스 미포함)</li>
+      <li>정기적인 보안 취약점 점검</li>
+      <li>개인정보 접근 권한 최소화</li>
+    </ul>
+  </section>
+
+  <!-- 9. 아동 -->
+  <section class="section" id="s9">
+    <div class="section-header">
+      <span class="section-num">09</span>
+      <h2>아동 이용자 보호</h2>
+    </div>
+
+    <div class="highlight-box">
+      <p>
+        앤조이코드는 만 14세 미만 아동을 대상으로 하지 않으며, 만 14세 미만 이용자의 개인정보를 의도적으로 수집하지 않습니다. 만 14세 미만으로 확인될 경우 해당 계정 및 정보는 즉시 삭제됩니다.
+      </p>
+    </div>
+  </section>
+
+  <!-- 10. 담당자 -->
+  <section class="section" id="s10">
+    <div class="section-header">
+      <span class="section-num">10</span>
+      <h2>개인정보 보호책임자</h2>
+    </div>
+
+    <p>개인정보 처리에 관한 문의, 불만, 권리 행사 요청은 아래 담당자에게 연락해 주십시오.</p>
+
+    <div class="contact-grid">
+      <div class="contact-item">
+        <div class="contact-label">서비스명</div>
+        <div class="contact-value">ENjOYCODE (앤조이코드)</div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-label">개인정보 보호책임자</div>
+        <div class="contact-value">앤조이코드 운영팀</div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-label">이메일</div>
+        <div class="contact-value">
+          <a href="mailto:enjoycode@kakao.com">enjoycode@kakao.com</a>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-label">처리 기간</div>
+        <div class="contact-value">요청 후 10일 이내</div>
+      </div>
+    </div>
+
+    <p style="margin-top:20px;">개인정보 침해에 대한 신고나 상담은 아래 기관에 문의하실 수 있습니다.</p>
+
+    <ul class="list" style="margin-top:8px;">
+      <li>개인정보 침해신고센터: <a href="https://privacy.kisa.or.kr" target="_blank" style="color:var(--yellow);">privacy.kisa.or.kr</a> (국번없이 118)</li>
+      <li>개인정보 분쟁조정위원회: <a href="https://www.kopico.go.kr" target="_blank" style="color:var(--yellow);">kopico.go.kr</a> (1833-6972)</li>
+      <li>대검찰청 사이버범죄수사단: <a href="https://www.spo.go.kr" target="_blank" style="color:var(--yellow);">spo.go.kr</a> (02-3480-3573)</li>
+      <li>경찰청 사이버안전국: <a href="https://cyberbureau.police.go.kr" target="_blank" style="color:var(--yellow);">cyberbureau.police.go.kr</a> (국번없이 182)</li>
+    </ul>
+  </section>
+
+</main>
+
+<!-- ── 푸터 ── -->
+<footer>
+  <div class="footer-inner">
+    <p class="footer-copy">© 2026 <span>ENjOYCODE</span>. All rights reserved.</p>
+    <div class="footer-links">
+      <a href="mailto:enjoycode@kakao.com">문의하기</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
